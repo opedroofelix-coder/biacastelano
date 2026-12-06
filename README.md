@@ -196,7 +196,16 @@ Para cada casamento contratado, o CRM calcula sozinho, a partir da data do casam
 
 - **Oferecer o álbum:** 7 meses depois do casamento, só para quem ainda não contratou o álbum;
 - **Lembrança de 1 ano:** 15 dias antes do 1º aniversário de casamento (tempo para o presente chegar);
+- **Parabéns de 1 ano:** no dia do 1º aniversário, mensagem de parabéns;
+- **Ensaio de renovação:** no dia dos 5 e dos 10 anos, parabéns + oferta do ensaio de renovação;
 - **Aniversários de casamento:** todo ano.
+
+**Mensagem pronta no WhatsApp:** os lembretes de álbum, parabéns de 1 ano e renovação têm o botão
+**WhatsApp** (no Painel e na ficha do casal). Ele abre a conversa do casal já com a mensagem escrita, com o
+nome do casal; a Bia revisa, aperta enviar, e o lembrete fica marcado como feito. Só aparece para quem tem
+WhatsApp cadastrado. Os textos ficam em `CONFIG.mensagens` (`{casal}`, `{anos}`, `{assinatura}`), os anos da
+renovação em `CONFIG.renovacaoAnos` e o prazo do álbum em `CONFIG.albumMeses`. O envio sai do WhatsApp da
+própria Bia (link `wa.me`), sem custo nem API.
 
 Eles aparecem no Painel (card *Relacionamento*), na Agenda e na linha do tempo da ficha do casal, com
 os botões **feito** e **pular**. Nada é digitado: se a data do casamento mudar, os lembretes mudam

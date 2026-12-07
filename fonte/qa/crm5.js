@@ -10,8 +10,8 @@ const yAgo=(n,dd=0)=>{const x=new Date(); x.setFullYear(x.getFullYear()-n); x.se
   {...base,id:'a1',couple:'Lia & Caio',event_date:yAgo(1),whatsapp:'(48) 99999-1111'},
   {...base,id:'a5',couple:'Bruna & Igor',event_date:yAgo(5,10),whatsapp:'48988882222'},
   {...base,id:'a10',couple:'Clara & Tom',event_date:yAgo(10,20),whatsapp:'48977773333'},
-  {...base,id:'aAlb',couple:'Duda & Gui',event_date:(()=>{const x=new Date(); x.setMonth(x.getMonth()-7); return x.toISOString().slice(0,10);})(),whatsapp:'48966664444'},
-  {...base,id:'aTem',couple:'Rita & Beto',event_date:(()=>{const x=new Date(); x.setMonth(x.getMonth()-7); return x.toISOString().slice(0,10);})(),whatsapp:'48955555555',servicos:['album']},
+  {...base,id:'aAlb',couple:'Duda & Gui',event_date:(()=>{const x=new Date(); x.setMonth(x.getMonth()-6); return x.toISOString().slice(0,10);})(),whatsapp:'48966664444'},
+  {...base,id:'aTem',couple:'Rita & Beto',event_date:(()=>{const x=new Date(); x.setMonth(x.getMonth()-6); return x.toISOString().slice(0,10);})(),whatsapp:'48955555555',servicos:['album']},
   {...base,id:'aSem',couple:'Nina & Zé',event_date:yAgo(5)});
  const p=await ctx.newPage(); const L=[]; watch(p,L);
  await p.goto('http://127.0.0.1:8080/crm/'); await p.waitForTimeout(1200);

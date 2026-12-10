@@ -3267,5 +3267,11 @@ if(/\.vercel\.app$/.test(location.hostname)) document.write('<script src="demo.j
   (async function(){ var s=await db.auth.getSession(); if(s.data.session) showApp(); else showLogin(); })();
 })();
 </script>
+<script>/* prévia de animações (crm/motion.js): ?motion=a|b|c liga e fica salvo neste navegador; ?motion=off desliga (padrão) */
+(function(){ var k='crm-motion', q=new URLSearchParams(location.search).get('motion'), v=null;
+  try{ if(q){ if(q==='off') localStorage.removeItem(k); else localStorage.setItem(k,q); } v=localStorage.getItem(k); }catch(_){ v=q; }
+  if(v&&/^[abc]$/.test(v)){ document.documentElement.dataset.motion=v;
+    document.write('<script src="https://cdn.jsdelivr.net/npm/motion@11.18.2/dist/motion.js"><\/script><script src="motion.js"><\/script>'); } })();
+</script>
 </body>
 </html>

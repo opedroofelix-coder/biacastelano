@@ -24,7 +24,10 @@ const yAgo=(n,dd=0)=>{const x=new Date(); x.setFullYear(x.getFullYear()-n); x.se
  ok('10 anos: renovação', f('a10:renov10')&&/completam 10 anos/.test(f('a10:renov10').h));
  ok('álbum para quem não contratou', !!f('aAlb:album')&&/álbum/.test(f('aAlb:album').h));
  ok('sem lembrete de álbum para quem já tem', !links.some(l=>l.r==='aTem:album')&&!/Oferecer o álbum — Rita/.test(t));
- ok('sem WhatsApp cadastrado: lembrete sem botão', /ensaio de renovação — Nina/.test(t)&&!links.some(l=>l.r.startsWith('aSem')));
+ ok('sem WhatsApp cadastrado: sem link, mas com botão que leva ao cadastro', /ensaio de renovação — Nina/.test(t)&&!links.some(l=>l.r.startsWith('aSem'))&&await p.isVisible('#annivs [data-wafalta="aSem"]'));
+ await p.click('#annivs [data-wafalta="aSem"]'); await p.waitForTimeout(500);
+ ok('botão sem WhatsApp abre a edição do casal', await p.evaluate(()=>!!document.querySelector('[name="whatsapp"],#f_whatsapp,input[data-k="whatsapp"]')&&/Editar cliente/.test(document.body.innerText)));
+ await p.keyboard.press('Escape'); await p.waitForTimeout(400);
  ok('aniversário não duplica com o lembrete', (t.match(/1 ano — Lia/g)||[]).length===2, t.slice(0,300));
  await p.locator('#annivs').scrollIntoViewIfNeeded(); await p.locator('#annivs').screenshot({path:OUT+'crm5-painel.png'});
  // clicar marca como feito

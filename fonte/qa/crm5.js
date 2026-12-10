@@ -30,13 +30,15 @@ const yAgo=(n,dd=0)=>{const x=new Date(); x.setFullYear(x.getFullYear()-n); x.se
  await p.keyboard.press('Escape'); await p.waitForTimeout(400);
  ok('aniversário não duplica com o lembrete', (t.match(/1 ano — Lia/g)||[]).length===2, t.slice(0,300));
  await p.locator('#annivs').scrollIntoViewIfNeeded(); await p.locator('#annivs').screenshot({path:OUT+'crm5-painel.png'});
- // clicar marca como feito
+ // clicar só abre o WhatsApp: o lembrete continua até clicar em feito
  const [pop]=await Promise.all([ctx.waitForEvent('page').catch(()=>null), p.click('#annivs [data-wamsg="a1:parabens1"]')]);
  await p.waitForTimeout(800);
  ok('clicar abre o WhatsApp', !!pop&&/wa\.me|whatsapp/.test(pop.url()), pop&&pop.url().slice(0,80));
- ok('clicar marca o lembrete como feito', st.db.crm_clients.find(c=>c.id==='a1').marcos.parabens1===new Date().toLocaleDateString('sv'), JSON.stringify(st.db.crm_clients.find(c=>c.id==='a1').marcos));
+ ok('clicar no WhatsApp NÃO marca como feito', !st.db.crm_clients.find(c=>c.id==='a1').marcos.parabens1 && await p.isVisible('#annivs [data-wamsg="a1:parabens1"]'), JSON.stringify(st.db.crm_clients.find(c=>c.id==='a1').marcos));
+ await p.click('#annivs [data-marco="a1:parabens1"][data-v="feito"]'); await p.waitForTimeout(600);
+ ok('clicar em feito tira o lembrete e o botão', st.db.crm_clients.find(c=>c.id==='a1').marcos.parabens1===new Date().toLocaleDateString('sv') && !(await p.isVisible('#annivs [data-wamsg="a1:parabens1"]')));
  // ficha do casal
- await p.evaluate(()=>{}); await p.click('#annivs [data-open="client:a5"] .inf'); await p.waitForTimeout(600);
+ await p.click('#annivs [data-open="client:a5"] .inf'); await p.waitForTimeout(600);
  ok('ficha mostra botão WhatsApp na linha do tempo', await p.isVisible('#drTimeline [data-wamsg="a5:renov5"]'));
  await p.screenshot({path:OUT+'crm5-ficha.png'});
  console.log([...new Set(L)].filter(x=>!/wa\.me|whatsapp/.test(x)).join('\n')); console.log(R.join('\n')); await b.close();

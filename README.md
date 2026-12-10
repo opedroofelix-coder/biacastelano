@@ -204,7 +204,7 @@ Para cada casamento contratado, o CRM calcula sozinho, a partir da data do casam
 
 **Mensagem pronta no WhatsApp:** os lembretes de álbum, parabéns de 1 ano e renovação têm o botão
 **WhatsApp** (no Painel e na ficha do casal). Ele abre a conversa do casal já com a mensagem escrita, com o
-nome do casal; a Bia revisa, aperta enviar, e o lembrete fica marcado como feito. Só aparece para quem tem
+nome do casal; a Bia revisa e aperta enviar. O lembrete só sai da lista quando ela clica em **feito**. Só aparece para quem tem
 WhatsApp cadastrado. Os textos ficam em `CONFIG.mensagens` (`{casal}`, `{anos}`, `{assinatura}`), os anos da
 renovação em `CONFIG.renovacaoAnos` e o prazo do álbum em `CONFIG.albumMeses`. O envio sai do WhatsApp da
 própria Bia (link `wa.me`), sem custo nem API.

@@ -737,7 +737,7 @@
         </div>
         <div class="card pad">
           <div class="sec-h"><span class="ey">Pós-casamento</span><h3>Relacionamento</h3></div>
-          <p class="muted" style="font-size:12.5px;margin:4px 0 8px">Gerado sozinho pela data do casamento: álbum aos <span id="albumMesesTxt">6</span> meses (se ainda não contratou), lembrança e parabéns de 1 ano, ensaio de renovação nos 5 e 10 anos e aniversários. O botão WhatsApp abre a conversa com a mensagem pronta. Próximos 60 dias e pendências recentes:</p>
+          <p class="muted" style="font-size:12.5px;margin:4px 0 8px">Gerado sozinho pela data do casamento: álbum aos <span id="albumMesesTxt">6</span> meses (se ainda não contratou), lembrança e parabéns de 1 ano, ensaio de renovação nos 5 e 10 anos e aniversários. O botão WhatsApp abre a conversa com a mensagem pronta; depois de enviar, clique em feito. Próximos 60 dias e pendências recentes:</p>
           <div id="annivs"></div>
         </div>
       </div>
@@ -1457,7 +1457,7 @@ if(/\.vercel\.app$/.test(location.hostname)) document.write('<script src="demo.j
     var u=marcoWa(c,p[1]);
     // sem WhatsApp cadastrado: o botão aparece mesmo assim e leva ao cadastro (antes ele simplesmente sumia)
     if(!u) return '<button type="button" class="'+(cls||'wa-msg')+' off" data-wafalta="'+esc(c.id)+'" title="Cadastre o WhatsApp do casal para mandar a mensagem pronta">'+WA_ICO+'WhatsApp?</button>';
-    return '<a class="'+(cls||'wa-msg')+'" data-wamsg="'+ref+'" href="'+esc(u)+'" target="_blank" rel="noopener" title="Abre a conversa com a mensagem pronta e marca o lembrete como feito">'+WA_ICO+'WhatsApp</a>'; }
+    return '<a class="'+(cls||'wa-msg')+'" data-wamsg="'+ref+'" href="'+esc(u)+'" target="_blank" rel="noopener" title="Abre a conversa com a mensagem pronta. Depois de enviar, clique em feito.">'+WA_ICO+'WhatsApp</a>'; }
   function marcosOf(c){ var d=pd(c.event_date); if(!d||c.event_type!=='wed'||!contratado(c)) return [];
     var feito=(c.marcos&&typeof c.marcos==='object')?c.marcos:{};
     return MARCOS.filter(function(m){ return !(m.k==='album'&&svHas(c,'album')); }) // já contratou o álbum: nada a oferecer
@@ -3087,8 +3087,8 @@ if(/\.vercel\.app$/.test(location.hostname)) document.write('<script src="demo.j
     if((el=e.target.closest('[data-marco]'))){ e.stopPropagation(); setMarco(el.dataset.marco,el.dataset.v); return; }
     if((el=e.target.closest('[data-wafalta]'))){ e.stopPropagation(); toast('Falta o WhatsApp deste casal. Cadastre e o botão abre a conversa com a mensagem pronta.');
       if(edita('clientes')) editClient(el.dataset.wafalta); return; }
-    if((el=e.target.closest('[data-wamsg]'))){ e.stopPropagation(); // o link abre o WhatsApp; aqui só marca o lembrete
-      if(edita('clientes')) setTimeout(function(){ setMarco(el.dataset.wamsg,'feito'); },300); return; }
+    // o link só abre o WhatsApp; o lembrete continua até a Bia clicar em "feito"
+    if((el=e.target.closest('[data-wamsg]'))){ e.stopPropagation(); return; }
     if((el=e.target.closest('[data-pay]'))){ e.stopPropagation(); // marca "ocupado" sem desabilitar: num botão desabilitado o 2º clique passava para a linha e abria a parcela
       if(el.dataset.busy) return; el.dataset.busy='1'; el.setAttribute('aria-busy','true'); el.textContent='salvando…';
       markPaid(el.dataset.pay).finally(function(){ delete el.dataset.busy; el.removeAttribute('aria-busy'); el.textContent='marcar pago'; }); return; }

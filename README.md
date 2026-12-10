@@ -192,18 +192,19 @@ endereço iCal um evento recém-criado.
 Tabelas: `crm_settings` (marca se a agenda está ligada) e `crm_segredos` (o endereço). As colunas
 `gcal_id` criadas pelo `agenda_setup.sql` ficam reservadas e hoje não são usadas.
 
-### Prévia de animações (3 versões)
+### Animações (Seda)
 
-`crm/motion.js` é uma camada de animação opcional, feita com a biblioteca [Motion](https://motion.dev) grátis (MIT).
-Fica **desligada** por padrão e não muda dados nem comportamento: só anima o que aparece na tela.
+O CRM tem animações suaves (`crm/motion.js`), feitas com a biblioteca [Motion](https://motion.dev) grátis (MIT):
+- as telas entram deslizando;
+- os números do topo contam do zero;
+- a pílula do menu desliza até a tela escolhida;
+- a ficha do casal e os formulários abrem com mola;
+- os botões afundam de leve no toque;
+- o lembrete marcado como **feito** desliza para fora.
 
-- `/crm/?motion=a`: **Seda**, suave e elegante;
-- `/crm/?motion=b`: **Mola**, tátil e com quique;
-- `/crm/?motion=c`: **Cinema**, com cortina entre as telas, títulos que sobem e desfoque;
-- `/crm/?motion=off`: desliga.
-
-A escolha fica salva no navegador, e um seletor no canto inferior esquerdo troca de versão. Quem pede
-"reduzir movimento" no sistema não vê as animações. Teste: `fonte/qa/motion.js`.
+Elas não mudam dados nem o comportamento do CRM. Quem ativa "reduzir movimento" no sistema não vê as
+animações. Se precisar desligar num navegador, abra `/crm/?motion=off`; para ligar de novo, `/crm/?motion=on`.
+Teste: `fonte/qa/motion.js`.
 
 ### Lembretes de relacionamento (automáticos)
 

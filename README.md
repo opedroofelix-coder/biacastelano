@@ -192,6 +192,20 @@ endereço iCal um evento recém-criado.
 Tabelas: `crm_settings` (marca se a agenda está ligada) e `crm_segredos` (o endereço). As colunas
 `gcal_id` criadas pelo `agenda_setup.sql` ficam reservadas e hoje não são usadas.
 
+### Animações (Seda)
+
+O CRM tem animações suaves (`crm/motion.js`), feitas com a biblioteca [Motion](https://motion.dev) grátis (MIT):
+- as telas entram deslizando;
+- os números do topo contam do zero;
+- a pílula do menu desliza até a tela escolhida;
+- a ficha do casal e os formulários abrem com mola;
+- os botões afundam de leve no toque;
+- o lembrete marcado como **feito** desliza para fora.
+
+Elas não mudam dados nem o comportamento do CRM. Quem ativa "reduzir movimento" no sistema não vê as
+animações. Se precisar desligar num navegador, abra `/crm/?motion=off`; para ligar de novo, `/crm/?motion=on`.
+Teste: `fonte/qa/motion.js`.
+
 ### Lembretes de relacionamento (automáticos)
 
 Para cada casamento contratado, o CRM calcula sozinho, a partir da data do casamento:

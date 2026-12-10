@@ -195,6 +195,7 @@
   .wa-msg{display:inline-flex;align-items:center;gap:5px;font:500 12px var(--sans);border:1px solid var(--ok);color:var(--ok);background:none;border-radius:20px;padding:3px 10px;text-decoration:none;white-space:nowrap}
   .wa-msg svg{width:13px;height:13px;fill:currentColor} .wa-msg:hover{background:color-mix(in srgb,var(--ok) 12%,transparent)}
   .wa-msg.sm{font-size:11.5px;padding:1px 8px}
+  .wa-msg.off{border-style:dashed;border-color:var(--muted);color:var(--muted);cursor:pointer}
   /* google agenda */
   .gform{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
   .gform input{flex:1 1 260px;max-width:520px;padding:8px 12px;min-width:0}
@@ -1452,7 +1453,10 @@ if(/\.vercel\.app$/.test(location.hostname)) document.write('<script src="demo.j
     return t.replace(/\{casal\}/g,c.couple||'').replace(/\{anos\}/g,m.anos||'').replace(/\{assinatura\}/g,CONFIG.assinatura); }
   // link do WhatsApp com a mensagem já escrita
   function marcoWa(c,k){ var base=waLink(c.whatsapp), t=marcoMsg(c,k); return base&&t?base+'?text='+encodeURIComponent(t):''; }
-  function marcoWaBtn(ref,cls){ var p=ref.split(':'), c=client(p[0]), u=c&&marcoWa(c,p[1]); if(!u) return '';
+  function marcoWaBtn(ref,cls){ var p=ref.split(':'), c=client(p[0]); if(!c||!marcoMsg(c,p[1])) return '';
+    var u=marcoWa(c,p[1]);
+    // sem WhatsApp cadastrado: o botão aparece mesmo assim e leva ao cadastro (antes ele simplesmente sumia)
+    if(!u) return '<button type="button" class="'+(cls||'wa-msg')+' off" data-wafalta="'+esc(c.id)+'" title="Cadastre o WhatsApp do casal para mandar a mensagem pronta">'+WA_ICO+'WhatsApp?</button>';
     return '<a class="'+(cls||'wa-msg')+'" data-wamsg="'+ref+'" href="'+esc(u)+'" target="_blank" rel="noopener" title="Abre a conversa com a mensagem pronta e marca o lembrete como feito">'+WA_ICO+'WhatsApp</a>'; }
   function marcosOf(c){ var d=pd(c.event_date); if(!d||c.event_type!=='wed'||!contratado(c)) return [];
     var feito=(c.marcos&&typeof c.marcos==='object')?c.marcos:{};
@@ -3081,6 +3085,8 @@ if(/\.vercel\.app$/.test(location.hostname)) document.write('<script src="demo.j
     if((el=e.target.closest('[data-new]'))){ $('#newMenu').classList.remove('on'); NEW[el.dataset.new](null); return; }
     if((el=e.target.closest('[data-sv]'))){ e.stopPropagation(); var sp=el.dataset.sv.split(':'); toggleSv(sp[0],sp[1]); return; }
     if((el=e.target.closest('[data-marco]'))){ e.stopPropagation(); setMarco(el.dataset.marco,el.dataset.v); return; }
+    if((el=e.target.closest('[data-wafalta]'))){ e.stopPropagation(); toast('Falta o WhatsApp deste casal. Cadastre e o botão abre a conversa com a mensagem pronta.');
+      if(edita('clientes')) editClient(el.dataset.wafalta); return; }
     if((el=e.target.closest('[data-wamsg]'))){ e.stopPropagation(); // o link abre o WhatsApp; aqui só marca o lembrete
       if(edita('clientes')) setTimeout(function(){ setMarco(el.dataset.wamsg,'feito'); },300); return; }
     if((el=e.target.closest('[data-pay]'))){ e.stopPropagation(); // marca "ocupado" sem desabilitar: num botão desabilitado o 2º clique passava para a linha e abria a parcela

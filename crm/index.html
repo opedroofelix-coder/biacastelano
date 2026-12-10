@@ -192,6 +192,8 @@
   .pill.ens{color:color-mix(in srgb,var(--ev-ens) 60%,var(--ink));background:color-mix(in srgb,var(--ev-ens) 16%,transparent)}
   .pill.gcal{color:var(--ev-gcal);background:color-mix(in srgb,var(--ev-gcal) 15%,transparent)}
   .rel-act{display:flex;gap:6px;flex:0 0 auto;align-items:center}
+  /* lembretes: os botões ficam numa linha embaixo do texto (o card é estreito, e no celular espremia o nome) */
+  .evrow .inf .rel-act{flex-wrap:wrap;gap:8px 10px;margin-top:9px}
   .wa-msg{display:inline-flex;align-items:center;gap:5px;font:500 12px var(--sans);border:1px solid var(--ok);color:var(--ok);background:none;border-radius:20px;padding:3px 10px;text-decoration:none;white-space:nowrap}
   .wa-msg svg{width:13px;height:13px;fill:currentColor} .wa-msg:hover{background:color-mix(in srgb,var(--ok) 12%,transparent)}
   .wa-msg.sm{font-size:11.5px;padding:1px 8px}
@@ -1580,9 +1582,9 @@ if(/\.vercel\.app$/.test(location.hostname)) document.write('<script src="demo.j
     $('#annivs').innerHTML=an.length?an.map(function(e){ var n=diffDays(e.d,td);
       var quando=n===0?'é hoje':n>0?'em '+n+(n===1?' dia':' dias'):'pendente há '+(-n)+(n===-1?' dia':' dias');
       var alb=e.marco&&SV_OK&&/:album$/.test(e.marco)?'<button class="linkbtn" data-sv="'+e.marco.replace(/:album$/,'')+':album" title="Marca o álbum como contratado e tira o lembrete">já tem álbum</button>':'';
-      var act=e.marco?'<span class="rel-act">'+alb+marcoWaBtn(e.marco)+'<button class="btn sm" data-marco="'+e.marco+'" data-v="feito">feito</button><button class="linkbtn" data-marco="'+e.marco+'" data-v="pulado" style="color:var(--muted)">pular</button></span>'
+      var act=e.marco?'<div class="rel-act">'+marcoWaBtn(e.marco)+'<button class="btn sm" data-marco="'+e.marco+'" data-v="feito">feito</button><button class="linkbtn" data-marco="'+e.marco+'" data-v="pulado" style="color:var(--muted)">pular</button>'+alb+'</div>'
         :'<span class="pill rose b">'+dShort(e.d)+'</span>';
-      return '<div class="evrow" data-open="'+e.open+'"><div class="bar bg-'+e.c+'"></div><div class="inf"><div class="t">'+esc(e.t)+'</div><div class="s">'+(e.c==='rel'?esc(e.s)+' · '+dShort(e.d)+' · ':dLong(e.d)+' · ')+'<span'+(n<0?' style="color:var(--alert)"':'')+'>'+quando+'</span></div></div>'+act+'</div>';
+      return '<div class="evrow" data-open="'+e.open+'"><div class="bar bg-'+e.c+'"></div><div class="inf"><div class="t">'+esc(e.t)+'</div><div class="s">'+(e.c==='rel'?esc(e.s)+' · '+dShort(e.d)+' · ':dLong(e.d)+' · ')+'<span'+(n<0?' style="color:var(--alert)"':'')+'>'+quando+'</span></div>'+(e.marco?act+'</div>':'</div>'+act)+'</div>';
     }).join(''):'<p class="empty">Nada de relacionamento nos próximos 60 dias.</p>';
   }
 
